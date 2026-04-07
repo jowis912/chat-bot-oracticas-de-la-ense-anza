@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asistente Virtual · Práctica de la Enseñanza · IES N° 6001</title>
+  <meta name="description" content="Asistente virtual de la materia Práctica de la Enseñanza del Instituto de Educación Superior N° 6001 Gral. Manuel Belgrano, Salta." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --azul:        #1B3A6B;
+      --azul-mid:    #2A5298;
+      --azul-light:  #EBF0FB;
+      --azul-border: rgba(27,58,107,0.13);
+      --gold:        #C9A84C;
+      --gold-light:  #FBF5E6;
+      --gold-border: rgba(201,168,76,0.32);
+      --white:       #FFFFFF;
+      --bg:          #F2F5FC;
+      --surface:     #FAFBFE;
+      --muted:       #64748B;
+      --text:        #18243A;
+      --r:           14px;
+      --r-sm:        8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ══════════════════════════════
+       TOP NAV
+    ══════════════════════════════ */
+    nav {
+      background: var(--azul);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(27,58,107,0.25);
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo svg { width: 18px; height: 18px; fill: var(--gold); }
+    .nav-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .nav-title small {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      color: rgba(255,255,255,0.55);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 4px;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.72);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: var(--r-sm);
+      transition: all 0.15s;
+    }
+    .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.1); }
+    .nav-links a.active { color: var(--gold); }
+
+    /* gold underline */
+    .gold-line {
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold) 70%, transparent);
+    }
+
+    /* ══════════════════════════════
+       HERO
+    ══════════════════════════════ */
+    .hero {
+      background: linear-gradient(135deg, var(--azul) 0%, var(--azul-mid) 60%, #3A6BC8 100%);
+      padding: 60px 24px 70px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.07);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 250px; height: 250px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+
+    .hero-escudo {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .hero-escudo svg { width: 36px; height: 36px; fill: var(--gold); }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(24px, 5vw, 36px);
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.7);
+      max-width: 480px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+    }
+    .hero-tags {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      margin-bottom: 32px;
+    }
+    .tag {
+      font-size: 12px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(201,168,76,0.4);
+      background: rgba(201,168,76,0.12);
+      color: var(--gold);
+      font-weight: 500;
+    }
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold);
+      color: var(--azul);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: all 0.2s;
+      box-shadow: 0 4px 16px rgba(201,168,76,0.35);
+    }
+    .hero-btn:hover { background: #d4b460; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(201,168,76,0.45); }
+    .hero-btn svg { width: 16px; height: 16px; fill: var(--azul); }
+
+    /* ══════════════════════════════
+       ABOUT CARDS
+    ══════════════════════════════ */
+    .section { padding: 56px 24px; max-width: 960px; margin: 0 auto; }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--azul);
+      margin-bottom: 6px;
+    }
+    .section-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+    .section-sub span {
+      display: inline-block;
+      width: 32px; height: 2px;
+      background: var(--gold);
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--azul-border);
+      border-radius: var(--r);
+      padding: 22px 20px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .card:hover { box-shadow: 0 4px 20px rgba(27,58,107,0.1); transform: translateY(-2px); }
+    .card-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: var(--azul-light);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+    }
+    .card-icon svg { width: 20px; height: 20px; fill: var(--azul-mid); }
+    .card h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--azul);
+      margin-bottom: 6px;
+    }
+    .card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    /* ══════════════════════════════
+       UNIDADES
+    ══════════════════════════════ */
+    .units { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .unit {
+      background: var(--white);
+      border: 1px solid var(--azul-border);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--r);
+      padding: 20px;
+    }
+    .unit-num {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .unit h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--azul);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .unit ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .unit ul li {
+      font-size: 12.5px;
+      color: var(--muted);
+      padding-left: 14px;
+      position: relative;
+      line-height: 1.4;
+    }
+    .unit ul li::before {
+      content: '·';
+      position: absolute; left: 0;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* ══════════════════════════════
+       CRONOGRAMA
+    ══════════════════════════════ */
+    .crono {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 540px) { .crono { grid-template-columns: 1fr; } }
+    .crono-item {
+      background: var(--white);
+      border: 1px solid var(--azul-border);
+      border-radius: var(--r);
+      overflow: hidden;
+    }
+    .crono-header {
+      background: linear-gradient(135deg, var(--azul), var(--azul-mid));
+      padding: 14px 18px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .crono-header svg { width: 18px; height: 18px; fill: var(--gold); flex-shrink: 0; }
+    .crono-header h3 {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .crono-header small {
+      display: block;
+      font-size: 11px;
+      color: rgba(255,255,255,0.6);
+      margin-top: 2px;
+    }
+    .crono-body { padding: 16px 18px; }
+    .crono-body p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+    .crono-body strong { color: var(--azul); }
+
+    /* ══════════════════════════════
+       EVALUACIÓN
+    ══════════════════════════════ */
+    .eval-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .eval-card {
+      background: var(--white);
+      border: 1px solid var(--azul-border);
+      border-radius: var(--r);
+      padding: 20px;
+    }
+    .eval-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--azul);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .eval-card h3 { font-size: 13.5px; font-weight: 600; color: var(--azul); margin-bottom: 8px; }
+    .eval-card ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .eval-card ul li {
+      font-size: 12.5px; color: var(--muted);
+      padding-left: 14px; position: relative; line-height: 1.4;
+    }
+    .eval-card ul li::before { content:'·'; position:absolute; left:0; color:var(--gold); font-weight:700; }
+
+    .info-box {
+      background: var(--azul-light);
+      border: 1px solid var(--azul-border);
+      border-left: 4px solid var(--azul-mid);
+      border-radius: var(--r);
+      padding: 18px 20px;
+      margin-top: 20px;
+    }
+    .info-box h3 { font-size: 14px; font-weight: 600; color: var(--azul); margin-bottom: 8px; }
+    .info-box p, .info-box li {
+      font-size: 13px; color: var(--muted); line-height: 1.6;
+    }
+    .info-box ul { list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 4px; }
+    .info-box ul li { padding-left: 14px; position: relative; }
+    .info-box ul li::before { content:'·'; position:absolute; left:0; color:var(--azul-mid); font-weight:700; }
+
+    /* ══════════════════════════════
+       CHAT SECTION
+    ══════════════════════════════ */
+    #chat { background: var(--surface); padding: 56px 24px; }
+    .chat-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .chat-header { text-align: center; margin-bottom: 28px; }
+    .chat-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: var(--azul);
+      margin-bottom: 6px;
+    }
+    .chat-header p { font-size: 14px; color: var(--muted); }
+
+    .chat-box {
+      background: var(--white);
+      border: 1px solid var(--azul-border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 32px rgba(27,58,107,0.08);
+    }
+    .chat-topbar {
+      background: linear-gradient(135deg, var(--azul), var(--azul-mid));
+      padding: 14px 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .bot-av {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .bot-info h4 { font-size: 14px; font-weight: 600; color: #fff; }
+    .bot-info p { font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 1px; }
+    .online {
+      margin-left: auto;
+      display: flex; align-items: center; gap: 5px;
+      font-size: 11px; color: var(--gold);
+    }
+    .online::before {
+      content:'';
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 2.5s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    #messages {
+      height: 420px;
+      overflow-y: auto;
+      padding: 20px 18px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-behavior: smooth;
+    }
+    #messages::-webkit-scrollbar { width: 4px; }
+    #messages::-webkit-scrollbar-thumb { background: var(--azul-border); border-radius: 4px; }
+
+    .msg { display: flex; gap: 9px; max-width: 82%; animation: slideup 0.22s ease; }
+    @keyframes slideup { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+    .msg.bot  { align-self: flex-start; }
+    .msg.user { align-self: flex-end; flex-direction: row-reverse; }
+
+    .msg-av {
+      width: 30px; height: 30px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9px; font-weight: 700; flex-shrink: 0; margin-top: 2px;
+    }
+    .msg.bot  .msg-av { background: var(--azul); color: var(--gold); border: 1.5px solid var(--gold); }
+    .msg.user .msg-av { background: var(--bg); color: var(--muted); border: 1px solid var(--azul-border); }
+
+    .bubble {
+      padding: 11px 15px;
+      font-size: 14px;
+      line-height: 1.65;
+      border-radius: 14px;
+    }
+    .msg.bot .bubble {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--azul-border);
+      border-top-left-radius: 4px;
+    }
+    .msg.user .bubble {
+      background: var(--azul-mid);
+      color: #fff;
+      border-top-right-radius: 4px;
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip {
+      font-size: 12px;
+      padding: 6px 13px;
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      background: var(--gold-light);
+      color: var(--azul);
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .chip:hover { background: var(--gold); color: #fff; border-color: var(--gold); }
+
+    #typing { display: none; align-self: flex-start; }
+    .dot {
+      display: inline-block; width: 7px; height: 7px;
+      border-radius: 50%; background: var(--azul-mid);
+      margin: 0 2px; animation: bounce 1.2s infinite;
+    }
+    .dot:nth-child(2){animation-delay:.2s}
+    .dot:nth-child(3){animation-delay:.4s}
+    @keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-7px)} }
+
+    .chat-input {
+      border-top: 1px solid var(--azul-border);
+      padding: 12px 16px;
+      display: flex; align-items: flex-end; gap: 10px;
+      background: var(--white);
+    }
+    #userInput {
+      flex: 1; border: 1.5px solid var(--azul-border);
+      border-radius: 12px; background: var(--bg);
+      padding: 10px 14px; font-size: 14px;
+      color: var(--text); resize: none; outline: none;
+      font-family: 'Inter', sans-serif; line-height: 1.5;
+      max-height: 110px; min-height: 42px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    #userInput:focus {
+      border-color: var(--azul-mid);
+      box-shadow: 0 0 0 3px rgba(42,82,152,0.08);
+    }
+    #userInput::placeholder { color: #A8B3C8; }
+    #sendBtn {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--azul), var(--azul-mid));
+      border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(27,58,107,0.28);
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    #sendBtn:hover { opacity: 0.87; }
+    #sendBtn:active { transform: scale(0.93); }
+    #sendBtn svg { width: 17px; height: 17px; fill: #fff; }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    footer {
+      background: var(--azul);
+      color: rgba(255,255,255,0.65);
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    footer strong { color: var(--gold); font-weight: 600; }
+    footer a { color: rgba(255,255,255,0.55); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+    @media (max-width: 600px) {
+      nav { padding: 0 14px; }
+      .nav-links { display: none; }
+      .hero { padding: 44px 18px 54px; }
+      .section { padding: 40px 16px; }
+      #chat { padding: 40px 16px; }
+      #messages { height: 360px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">
+    <div class="nav-logo">
+      <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+    </div>
+    <div class="nav-title">
+      Práctica de la Enseñanza
+      <small>IES N° 6001 · Belgrano</small>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#programa">Programa</a>
+    <a href="#cronograma">Cronograma</a>
+    <a href="#evaluacion">Evaluación</a>
+    <a href="#chat" class="active">Asistente IA</a>
+  </div>
+</nav>
+<div class="gold-line"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-escudo">
+      <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+    </div>
+    <h1>Práctica de la <em>Enseñanza</em></h1>
+    <p>Instituto de Educación Superior N° 6001 "Gral. Manuel Belgrano" · Salta · Año 2026</p>
+    <div class="hero-tags">
+      <span class="tag">Práctica Docente III</span>
+      <span class="tag">4 Unidades Didácticas</span>
+      <span class="tag">Evaluación Continua</span>
+      <span class="tag">Residencia Docente</span>
+    </div>
+    <a href="#chat" class="hero-btn">
+      <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+      Consultá al asistente virtual
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section">
+  <p class="section-title">Sobre la materia</p>
+  <p class="section-sub"><span></span>Todo lo que necesitás saber de la cursada</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      </div>
+      <h3>Formación integral</h3>
+      <p>Articulación entre teoría y práctica para la construcción de la identidad docente profesional.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+      </div>
+      <h3>Pareja pedagógica</h3>
+      <p>Trabajo colaborativo con pareja pedagógica para diseñar e implementar clases en instituciones asociadas.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+      </div>
+      <h3>Bitácora pedagógica</h3>
+      <p>Registro sistemático de narrativas, reflexiones críticas y experiencias a lo largo de toda la cursada.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29l-1.43-1.43z"/></svg>
+      </div>
+      <h3>Integración TIC</h3>
+      <p>Uso significativo de tecnologías digitales como eje transversal de las propuestas de enseñanza.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMA -->
+<section id="programa" class="section" style="padding-top:0">
+  <p class="section-title">Programa anual</p>
+  <p class="section-sub"><span></span>4 Unidades Didácticas · 2026</p>
+  <div class="units">
+    <div class="unit">
+      <p class="unit-num">Unidad 1</p>
+      <h3>Experiencia Pedagógica y Construcción de Sentido</h3>
+      <ul>
+        <li>Narrativas de práctica y extrañamiento</li>
+        <li>Construcción del vínculo pedagógico</li>
+        <li>Escritura académica y reflexiva</li>
+        <li>Identidad docente</li>
+        <li>La escuela secundaria como espacio social</li>
+        <li>Marcos normativos y curriculares</li>
+        <li>Cultura institucional y diversidad</li>
+      </ul>
+    </div>
+    <div class="unit">
+      <p class="unit-num">Unidad 2</p>
+      <h3>Intervenciones Didácticas y Organización de la Clase</h3>
+      <ul>
+        <li>Diseño de clases innovadoras</li>
+        <li>Trabajo con pareja pedagógica</li>
+        <li>Secuencias didácticas situadas</li>
+        <li>Estrategias grupales y colaborativas</li>
+        <li>Microclases y prácticas en el IES</li>
+        <li>Integración de TIC</li>
+        <li>Aprendizaje basado en proyectos</li>
+      </ul>
+    </div>
+    <div class="unit">
+      <p class="unit-num">Unidad 3</p>
+      <h3>Ámbito Institucional y Observación Crítica</h3>
+      <ul>
+        <li>Observación de prácticas de enseñanza</li>
+        <li>Análisis de procesos de enseñanza-aprendizaje</li>
+        <li>Modalidades de evaluación</li>
+        <li>Análisis de documentos curriculares</li>
+        <li>Diagnóstico institucional y grupal</li>
+        <li>Cultura escolar, inclusión y diversidad</li>
+      </ul>
+    </div>
+    <div class="unit">
+      <p class="unit-num">Unidad 4</p>
+      <h3>Trabajo de Campo e Inserción Profesional</h3>
+      <ul>
+        <li>Prácticas en instituciones asociadas</li>
+        <li>Secuencias completas con evaluación</li>
+        <li>Planes de Mejora y Tutorías</li>
+        <li>Escritura de memorias de práctica</li>
+        <li>Coloquios integradores</li>
+        <li>Construcción de identidad docente ética</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CRONOGRAMA -->
+<section id="cronograma" class="section" style="padding-top:0">
+  <p class="section-title">Cronograma</p>
+  <p class="section-sub"><span></span>Distribución de contenidos por período</p>
+  <div class="crono">
+    <div class="crono-item">
+      <div class="crono-header">
+        <svg viewBox="0 0 24 24"><path d="M20 3h-1V1h-2v2H7V1H5v2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 18H4V8h16v13z"/></svg>
+        <div>
+          <h3>Primer período</h3>
+          <small>Marzo · Abril · Mayo · Junio</small>
+        </div>
+      </div>
+      <div class="crono-body">
+        <p><strong>Unidades 1 y 2</strong> (primera parte)<br>Experiencia Pedagógica y Construcción de Sentido + comienzo de Intervenciones Didácticas y Organización de la Clase.</p>
+      </div>
+    </div>
+    <div class="crono-item">
+      <div class="crono-header">
+        <svg viewBox="0 0 24 24"><path d="M20 3h-1V1h-2v2H7V1H5v2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 18H4V8h16v13z"/></svg>
+        <div>
+          <h3>Segundo período</h3>
+          <small>Agosto · Septiembre · Octubre · Noviembre</small>
+        </div>
+      </div>
+      <div class="crono-body">
+        <p><strong>Unidades 2 (continuación), 3 y 4</strong><br>Intervenciones Didácticas + Ámbito Institucional y Observación Crítica + Trabajo de Campo e Inserción Profesional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVALUACIÓN -->
+<section id="evaluacion" class="section" style="padding-top:0">
+  <p class="section-title">Criterios de evaluación</p>
+  <p class="section-sub"><span></span>10 dimensiones · Evaluación formativa, continua y procesual</p>
+  <div class="eval-grid">
+    <div class="eval-card"><div class="eval-num">1</div><h3>Identidad docente</h3><ul><li>Reflexión sobre la propia práctica</li><li>Postura ética y profesional</li><li>Compromiso con la tarea</li></ul></div>
+    <div class="eval-card"><div class="eval-num">2</div><h3>Diseño didáctico</h3><ul><li>Coherencia objetivos-contenidos-evaluación</li><li>Adecuación al contexto</li><li>Creatividad e innovación</li></ul></div>
+    <div class="eval-card"><div class="eval-num">3</div><h3>Implementación de la enseñanza</h3><ul><li>Claridad en la comunicación</li><li>Manejo del grupo y el tiempo</li><li>Adaptación a imprevistos</li></ul></div>
+    <div class="eval-card"><div class="eval-num">4</div><h3>Integración de TIC</h3><ul><li>Uso significativo de tecnologías</li><li>Producción de materiales digitales</li><li>Innovación pedagógica</li></ul></div>
+    <div class="eval-card"><div class="eval-num">5</div><h3>Observación y análisis crítico</h3><ul><li>Análisis de prácticas propias y ajenas</li><li>Diagnósticos institucionales</li><li>Mirada sobre inclusión</li></ul></div>
+    <div class="eval-card"><div class="eval-num">6</div><h3>Producción escrita</h3><ul><li>Narrativas de práctica</li><li>Lenguaje académico</li><li>Bitácora pedagógica</li></ul></div>
+    <div class="eval-card"><div class="eval-num">7</div><h3>Trabajo colaborativo</h3><ul><li>Pareja pedagógica activa</li><li>Responsabilidad grupal</li><li>Construcción colectiva</li></ul></div>
+    <div class="eval-card"><div class="eval-num">8</div><h3>Prácticas en territorio</h3><ul><li>Compromiso en instituciones</li><li>Secuencias completas</li><li>Evaluación de propuestas</li></ul></div>
+    <div class="eval-card"><div class="eval-num">9</div><h3>Evaluación de aprendizajes</h3><ul><li>Diseño de instrumentos</li><li>Retroalimentación a estudiantes</li><li>Reflexión evaluativa</li></ul></div>
+    <div class="eval-card"><div class="eval-num">10</div><h3>Participación y trayectoria</h3><ul><li>Asistencia 80% mínimo</li><li>Cumplimiento de entregas</li><li>Evolución formativa</li></ul></div>
+  </div>
+
+  <div class="info-box" style="margin-top:20px">
+    <h3>Condiciones de acreditación</h3>
+    <p>Calificación mínima de <strong>6 (seis)</strong> en cada uno de los tres trimestres (escala 1–10). La nota de cada trimestre considera: trabajos prácticos entregados en tiempo y forma, aprobación del <strong>80% de los TP</strong>, bitácora pedagógica, participación activa y asistencia mínima del 80%.</p>
+  </div>
+  <div class="info-box" style="margin-top:12px; border-left-color: var(--gold);">
+    <h3>Recuperación y mesas de diciembre/febrero</h3>
+    <ul>
+      <li>Recuperación posible si se desaprueba el 1° y/o 2° trimestre, con 3° aprobado y bitácora completa.</li>
+      <li>Para mesas de dic./feb.: carpeta completa + bitácora + defensa de propuesta didáctica integradora + coloquio.</li>
+      <li>Sin la totalidad de los materiales no se puede acceder a ninguna instancia.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CHAT -->
+<section id="chat">
+  <div class="chat-wrap">
+    <div class="chat-header">
+      <h2>Asistente virtual</h2>
+      <p>Consultá dudas sobre el programa, la evaluación, el cronograma y más</p>
+    </div>
+    <div class="chat-box">
+      <div class="chat-topbar">
+        <div class="bot-av">IES</div>
+        <div class="bot-info">
+          <h4>Asistente de Práctica de la Enseñanza</h4>
+          <p>IES N° 6001 · Gral. Manuel Belgrano</p>
+        </div>
+        <div class="online">En línea</div>
+      </div>
+
+      <div id="messages">
+        <div class="msg bot">
+          <div class="msg-av">IES</div>
+          <div>
+            <div class="bubble">
+              ¡Hola! Soy el asistente virtual de <strong>Práctica de la Enseñanza</strong>. Puedo responder tus preguntas sobre los contenidos, la evaluación, el cronograma y las condiciones de acreditación.<br><br>¿Qué necesitás saber?
+            </div>
+            <div class="chips">
+              <span class="chip" onclick="sendChip('¿Cuáles son las unidades y contenidos del programa?')">Unidades del programa</span>
+              <span class="chip" onclick="sendChip('¿Cuáles son los criterios de evaluación?')">Criterios de evaluación</span>
+              <span class="chip" onclick="sendChip('¿Qué nota necesito para aprobar y cómo se califica?')">Acreditación</span>
+              <span class="chip" onclick="sendChip('¿Cuál es el cronograma del año?')">Cronograma</span>
+              <span class="chip" onclick="sendChip('¿Cómo funciona la recuperación?')">Recuperación</span>
+            </div>
+          </div>
+        </div>
+        <div class="msg bot" id="typing">
+          <div class="msg-av">IES</div>
+          <div class="bubble"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        </div>
+      </div>
+
+      <div class="chat-input">
+        <textarea id="userInput"
+          placeholder="Escribí tu pregunta sobre la materia…"
+          rows="1"
+          onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage();}"
+          oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>
+        <button id="sendBtn" onclick="sendMessage()">
+          <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Instituto de Educación Superior N° 6001 "Gral. Manuel Belgrano"</strong><br>
+  Mitre 767 entre Entre Ríos y Alsina · Salta · Fundado en 1882<br>
+  <a href="mailto:ies6001gmb@gmail.com">ies6001gmb@gmail.com</a>
+  <br><br>
+  <span style="font-size:12px; opacity:0.5">Asistente virtual · Práctica de la Enseñanza · 2026</span>
+</footer>
+
+<script>
+const PROGRAMA = `INSTITUCIÓN: Instituto de Educación Superior N° 6001 "Gral. Manuel Belgrano" (fundado en 1882). Dirección: Mitre 767 entre Entre Ríos y Alsina, Salta. Email: ies6001gmb@gmail.com. MATERIA: Práctica de la Enseñanza (Práctica Docente III) — Año 2026.
+
+UNIDADES:
+1 — EXPERIENCIA PEDAGÓGICA Y CONSTRUCCIÓN DE SENTIDO: Narrativas de práctica y extrañamiento, vínculo pedagógico, escritura académica, identidad docente, escuela secundaria como espacio social, marcos normativos y curriculares, políticas educativas, dinámicas escolares, trabajo docente, diversidad socio-cultural y tecnológica, diseño e implementación de proyectos curriculares, adecuaciones curriculares, proceso tecnológico como eje didáctico.
+
+2 — INTERVENCIONES DIDÁCTICAS Y ORGANIZACIÓN DE LA CLASE: Diseño de clases innovadoras e interdisciplinarias, pareja pedagógica, secuencias didácticas situadas, estrategias grupales y colaborativas, microclases, prácticas supervisadas en el IES, integración de TIC, cultura digital, aprendizaje basado en proyectos.
+
+3 — ÁMBITO INSTITUCIONAL Y OBSERVACIÓN CRÍTICA: Observación de prácticas de enseñanza, análisis de procesos de enseñanza-aprendizaje, modalidades de evaluación, análisis de documentos curriculares, programación interdisciplinaria, diagnóstico institucional y grupal, entrevistas, cultura escolar, inclusión y diversidad.
+
+4 — TRABAJO DE CAMPO E INSERCIÓN PROFESIONAL: Implementación de prácticas en instituciones asociadas, ajuste y evaluación de propuestas, secuencias completas con evaluación, Planes de Mejora, Tutorías, Programas de Terminalidad, escritura de memorias de práctica, coloquios integradores, construcción de identidad docente ética y reflexiva.
+
+CRONOGRAMA: Período marzo-junio: Unidades 1 y 2 (primera parte). Período agosto-noviembre: Unidades 2 (continuación), 3 y 4.
+
+CRITERIOS DE EVALUACIÓN (10 dimensiones):
+1. Identidad docente: reflexión sobre la práctica, postura ética, compromiso.
+2. Diseño didáctico: coherencia objetivos-contenidos-evaluación, adecuación al contexto, creatividad.
+3. Implementación de la enseñanza: claridad, estrategias didácticas, manejo del grupo y tiempo, adaptación.
+4. Integración de TIC: uso significativo, materiales digitales, innovación pedagógica.
+5. Observación y análisis crítico: análisis de prácticas, categorías teóricas, diagnósticos, inclusión.
+6. Producción escrita: narrativas, lenguaje académico, bitácora pedagógica.
+7. Trabajo colaborativo: pareja pedagógica, responsabilidad, construcción colectiva.
+8. Prácticas en territorio (residencia): compromiso, secuencias completas, evaluación de propuestas.
+9. Evaluación de aprendizajes: instrumentos, retroalimentación, reflexión evaluativa.
+10. Participación y trayectoria: asistencia, entregas, evolución formativa.
+
+Modalidad: formativa, continua, procesual, cualitativa y cuantitativa. Instancias: TP, observaciones, microclases, prácticas en instituciones, talleres integradores, coloquios finales.
+
+ACREDITACIÓN: Escala 1-10. Mínimo 6 en cada trimestre. La nota incluye: TP en tiempo y forma (planificaciones, secuencias, informes, talleres), aprobación del 80% de TP (si no, rehacer), bitácora pedagógica (narrativas, reflexiones, registros), participación activa, asistencia mínima del 80%, prácticas en instituciones asociadas.
+
+RECUPERACIÓN: Si se saca menos de 6 en 1° o 2° trimestre, se puede recuperar si: se tiene aprobado el 3° trimestre, se presentaron todos los TP con correcciones, se tiene bitácora completa, y se aprueba la instancia de recuperación (TP integrador, coloquio o defensa) con mínimo 6.
+
+DICIEMBRE/FEBRERO: Para quienes no acreditaron en el año. Requiere: carpeta completa (planificaciones, secuencias, informes, talleres), bitácora pedagógica completa, defensa de propuesta didáctica integradora (coherencia pedagógica, TIC, adecuación al contexto), y coloquio integrador. Sin todos los materiales no se puede acceder.`;
+
+let history = [];
+
+const SYSTEM = `Sos el asistente virtual oficial de "Práctica de la Enseñanza" del IES N° 6001 "Gral. Manuel Belgrano", Salta. Tu rol es EXCLUSIVAMENTE responder preguntas relacionadas con esta materia: contenidos, unidades, cronograma, criterios de evaluación, acreditación, requisitos, residencia, bitácora, coloquios, trabajos prácticos, y todo lo del programa.
+
+Si la pregunta NO tiene que ver con la materia, avisá amablemente que solo podés ayudar con Práctica de la Enseñanza.
+
+Tono: cálido, claro, pedagógico. No inventes información fuera del programa. Si algo no está especificado, sugerí consultar con la docente.
+
+PROGRAMA COMPLETO:\n${PROGRAMA}`;
+
+async function callClaude(msg) {
+  history.push({ role: "user", content: msg });
+  try {
+    const r = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        system: SYSTEM,
+        messages: history.map(m => ({ role: m.role, content: m.content }))
+      })
+    });
+    const d = await r.json();
+    const reply = d.content?.map(b => b.text || "").join("") || "Ocurrió un error. Intentá de nuevo.";
+    history.push({ role: "assistant", content: reply });
+    return reply;
+  } catch(e) {
+    return "No pude conectarme. Revisá tu conexión e intentá de nuevo.";
+  }
+}
+
+function addMsg(text, role) {
+  const msgs = document.getElementById("messages");
+  const typing = document.getElementById("typing");
+  const div = document.createElement("div");
+  div.className = "msg " + role;
+  const av = document.createElement("div");
+  av.className = "msg-av";
+  av.textContent = role === "bot" ? "IES" : "Vos";
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.innerHTML = text.replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br>");
+  div.appendChild(av);
+  div.appendChild(bubble);
+  msgs.insertBefore(div, typing);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+async function sendMessage() {
+  const inp = document.getElementById("userInput");
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = ""; inp.style.height = "auto";
+  addMsg(text, "user");
+  const t = document.getElementById("typing");
+  t.style.display = "flex";
+  document.getElementById("messages").scrollTop = 99999;
+  const reply = await callClaude(text);
+  t.style.display = "none";
+  addMsg(reply, "bot");
+}
+
+function sendChip(text) {
+  document.getElementById("userInput").value = text;
+  sendMessage();
+}
+</script>
+</body>
+</html>
